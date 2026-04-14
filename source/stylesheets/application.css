@@ -1,0 +1,202 @@
+@import 'tailwindcss';
+@plugin '@tailwindcss/forms';
+
+/* Base */
+body {
+  @apply leading-relaxed;
+  background-color: var(--background-color);
+  font-family: var(--font-family);
+}
+
+h1 {
+  @apply text-4xl font-bold mt-1 mb-2;
+}
+
+h2 {
+  @apply text-3xl font-bold mt-1 mb-2;
+}
+
+h3 {
+  @apply text-2xl font-bold mt-1 mb-2;
+}
+
+p {
+  @apply mt-2 mb-3;
+}
+
+a {
+  @apply outline-hidden font-semibold;
+  color: var(--main-color);
+}
+
+img, svg {
+  display: inline-block;
+}
+
+label {
+  @apply block;
+}
+
+input:not([type="radio"]):not([type="checkbox"]):not([type="submit"]), textarea, select {
+  @apply w-full mt-2 mb-4 block rounded-sm focus:border-gray-800 focus:ring-3 focus:ring-gray-400/50;
+}
+
+input[type="radio"], input[type="checkbox"] {
+  @apply mx-1 w-5 h-5 focus:border-gray-800 focus:ring-3 focus:ring-gray-400/50;
+  color: var(--main-color);
+}
+
+.btn {
+  @apply text-white py-3 px-6 rounded-sm;
+  background-color: var(--main-color);
+}
+
+/* Header */
+#header {
+  @apply fixed top-0 left-0 right-0 z-50 shadow-lg;
+  background-color: var(--main-color);
+}
+
+#header img {
+  max-width: 220px;
+  max-height: 50px;
+}
+
+#header .nav-link {
+  @apply text-white p-2 inline-block font-medium rounded-sm;
+}
+
+#header .nav-link:hover {
+  @apply bg-white;
+  color: var(--main-color);
+}
+
+/* Mobile menu */
+#mobile-menu-dropdown {
+  right: 0;
+  left: auto;
+  transform: translateX(0);
+}
+
+#mobile-menu-dropdown .mobile-nav-link {
+  @apply block px-6 py-3;
+}
+
+#mobile-menu-dropdown .mobile-nav-link:hover {
+  @apply text-white first:rounded-t last:rounded-b;
+  background-color: var(--main-color);
+}
+
+/* Sidebar */
+#sidebar {
+  @apply text-gray-500 bg-gray-800 pb-24 w-64 fixed left-0 z-40 transform transition-transform duration-300 ease-in-out overflow-y-auto;
+  min-width: 280px;
+}
+
+#sidebar.hidden {
+  @apply -translate-x-full;
+}
+
+#sidebar:not(.hidden) {
+  @apply translate-x-0;
+}
+
+#sidebar-overlay {
+  @apply fixed top-0 left-0 right-0 bottom-0 bg-black/50 z-30 transition-opacity duration-300 ease-in-out;
+}
+
+#sidebar-overlay.hidden {
+  @apply opacity-0 pointer-events-none;
+}
+
+#sidebar-overlay:not(.hidden) {
+  @apply opacity-100;
+}
+
+/* Cards */
+.card {
+  @apply shadow-md rounded-sm bg-white;
+}
+
+.card-image {
+  @apply rounded-t bg-cover bg-center h-48;
+}
+
+.card-header {
+  @apply px-4 pt-2;
+}
+
+.card-body {
+  @apply px-4 py-2;
+}
+
+.card-actions {
+  @apply px-4 pt-4 pb-6;
+}
+
+/* Article filtering animations */
+article {
+  transition: opacity 300ms ease-in-out;
+}
+
+article.filtering-out {
+  opacity: 0;
+}
+
+article.filtering-in {
+  opacity: 1;
+}
+
+/* Loading spinner */
+.loading-spinner {
+  @apply w-8 h-8 border-3 border-gray-300 rounded-full animate-spin;
+  border-top-color: var(--main-color);
+}
+
+/* Tags */
+.tag {
+  @apply inline-block mb-1 px-2 font-semibold border-2 rounded-full text-sm;
+  color: var(--main-color);
+  border-color: var(--main-color);
+}
+
+button.tag:hover, button.tag.active {
+  @apply text-white;
+  background-color: var(--main-color);
+}
+
+/* Dropdowns */
+.dropdown {
+  @apply absolute z-10 mt-2 w-max rounded-sm bg-white shadow-lg;
+}
+
+/* Sorting menu */
+#sorting-options a {
+  @apply block px-4 py-2;
+}
+
+#sorting-options a:hover, #sorting-options a.active {
+  @apply text-white first:rounded-t last:rounded-b;
+  background-color: var(--main-color);
+}
+
+/* Share buttons */
+#sharing-buttons a {
+  @apply inline-flex items-center mb-1 mr-1 p-2 rounded-full text-white;
+  background-color: var(--main-color);
+}
+
+/* Images in detail page */
+.image-gallery {
+  @apply flex overflow-auto gap-4 lg:grid lg:grid-cols-4 my-4;
+}
+
+.image-gallery img {
+  @apply rounded-sm shadow-sm max-h-80;
+}
+
+@media (max-width: 640px) {
+  .image-gallery img {
+    max-width: none;
+  }
+}

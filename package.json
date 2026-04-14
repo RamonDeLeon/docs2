@@ -1,0 +1,20 @@
+{
+  "name": "tonic",
+  "private": true,
+  "scripts": {
+    "dev": "yarn dev:js & yarn dev:css",
+    "build": "yarn build:js & yarn build:css",
+    "dev:js": "esbuild ./source/javascripts/application.js --bundle --watch=forever --outdir=dist",
+    "build:js": "esbuild ./source/javascripts/application.js --bundle --minify --outdir=dist",
+    "dev:css": "tailwindcss -i ./source/stylesheets/application.css -o ./dist/application.css --watch",
+    "build:css": "tailwindcss -i ./source/stylesheets/application.css -o ./dist/application.css --minify"
+  },
+  "dependencies": {
+    "@tailwindcss/cli": "^4.1.11",
+    "@tailwindcss/forms": "^0.5.10",
+    "esbuild": "^0.25.0",
+    "ralix": "^1.8.0",
+    "sharer.js": "^0.5.1",
+    "tailwindcss": "^4.1.11"
+  }
+}
